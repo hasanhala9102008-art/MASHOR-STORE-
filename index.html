@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر مشهور | MASHOR STORE</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            bgDark: '#0B0714',
+            cardDark: '#150E24',
+            cardSurface: '#1E1533',
+            accentPurple: '#7C3AED',
+            accentMagenta: '#C026D3',
+            accentOrchid: '#D946EF',
+            accentViolet: '#A855F7',
+            lavenderText: '#E9D5FF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #0B0714;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Glassmorphism matched to dark metallic violet logo */
+    .glass {
+      background: rgba(21, 14, 36, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(30, 21, 51, 0.90), rgba(21, 14, 36, 0.95));
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(217, 70, 239, 0.65);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px -8px rgba(192, 38, 211, 0.35);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2E1F4F;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A855F7;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Logo Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #A855F7 0%, #D946EF 50%, #F0ABFC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, #7C3AED 0%, #C026D3 100%);
+      box-shadow: 0 6px 20px -4px rgba(192, 38, 211, 0.45);
+      transition: all 0.25s ease;
+    }
+    .btn-neon:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 8px 26px -2px rgba(217, 70, 239, 0.6);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(192, 38, 211, 0.55); }
+      50% { box-shadow: 0 0 22px 4px rgba(124, 58, 237, 0.45); }
+    }
+    .btn-wa-glow {
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-modal {
+      animation: modalIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-purple-500/40 selection:text-white">
+
+  <!-- Background Ambient Glows matching MASHOR STORE logo -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-[#7C3AED]/20 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/3 -left-32 w-96 h-96 bg-[#C026D3]/15 rounded-full blur-[130px]"></div>
+    <div class="absolute bottom-10 right-1/4 w-80 h-80 bg-[#A855F7]/15 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass border-b border-purple-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <a href="#" onclick="resetView(event)" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7C3AED] via-[#C026D3] to-[#D946EF] p-[2px] shrink-0 shadow-lg shadow-purple-600/30 overflow-hidden">
+          <div id="headerLogoBox" class="w-full h-full bg-[#0B0714] rounded-[10px] flex items-center justify-center overflow-hidden">
+            <img id="headerLogoImg" src="" alt="Logo" class="w-full h-full object-cover hidden" />
+            <i id="headerLogoIcon" class="fa-solid fa-bolt text-gradient text-lg"></i>
+          </div>
+        </div>
+        <div class="truncate">
+          <h1 id="headerStoreName" class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none truncate">
+            متجر مشهور | MASHOR STORE
+          </h1>
+          <p id="headerStoreHandle" class="text-[11px] font-medium text-[#D946EF] mt-0.5 dir-ltr text-right">
+            @hasxnelali1
+          </p>
+        </div>
+      </a>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAdminPanel()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1E1533] hover:bg-purple-600/25 border border-purple-500/30 text-xs sm:text-sm font-semibold text-[#E9D5FF] transition active:scale-95">
+          <i class="fa-solid fa-gear text-[#D946EF]"></i>
+          <span class="hidden sm:inline">إدارة المتجر</span>
+          <span class="sm:hidden">الإدارة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-7">
+
+    <!-- Hero Banner Section -->
+    <section class="relative rounded-3xl overflow-hidden border border-purple-500/30 shadow-2xl shadow-purple-950/50">
+      <div class="relative h-56 sm:h-72 md:h-80 w-full">
+        <img id="heroBannerImg" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1400&auto=format&fit=crop"
+             alt="بانر متجر مشهور"
+             onerror="this.src='https://placehold.co/1200x500/150e24/d946ef?text=MASHOR+STORE'"
+             class="w-full h-full object-cover object-center" />
+        <!-- Overlay Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0714] via-[#0B0714]/70 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-l from-[#0B0714]/85 via-[#150E24]/30 to-transparent"></div>
+
+        <!-- Hero Content -->
+        <div class="absolute inset-0 p-5 sm:p-8 flex flex-col justify-end sm:justify-center max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7C3AED]/25 border border-[#D946EF]/40 text-[#E9D5FF] text-[11px] sm:text-xs font-bold w-fit mb-2.5 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-[#D946EF] animate-pulse"></span>
+            تسليم فوري ومضمون 100%
+          </div>
+          <h2 id="heroTitle" class="text-2xl sm:text-4xl font-black text-white leading-tight drop-shadow">
+            مرحباً بك في <span class="text-gradient">متجر مشهور</span>
+          </h2>
+          <p id="heroSubtitle" class="text-xs sm:text-base text-[#CBD5E1] mt-2 leading-relaxed line-clamp-2 sm:line-clamp-none">
+            وجهتك الأولى للاشتراكات الرقمية، شحن الألعاب، خدمات السوشيال ميديا، والبطاقات بأفضل الأسعار.
+          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-2.5">
+            <a href="#servicesSection" class="btn-neon inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-white font-extrabold text-xs sm:text-sm active:scale-95">
+              <i class="fa-solid fa-grid-2"></i>
+              تصفح الخدمات
+            </a>
+            <button onclick="openDirectWhatsApp()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E1533]/80 hover:bg-purple-600/30 border border-purple-400/35 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition active:scale-95">
+              <i class="fa-brands fa-whatsapp text-[#D946EF] text-base"></i>
+              تواصل مباشر
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Bar -->
+    <section id="servicesSection" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+            <span class="w-1.5 h-6 rounded-full bg-gradient-to-b from-[#7C3AED] to-[#D946EF] inline-block"></span>
+            الخدمات والأقسام المتاحة
+            <span id="servicesCountBadge" class="text-xs font-bold px-2 py-0.5 rounded-lg bg-[#1E1533] border border-purple-500/30 text-[#E9D5FF]">0</span>
+          </h3>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-[#A855F7] text-sm"></i>
+          <input id="searchInput" type="text" oninput="renderServices()" placeholder="ابحث عن خدمة، لعبة، اشتراك..."
+                 class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-[#150E24] border border-purple-500/25 focus:border-[#D946EF] focus:outline-none text-sm text-white placeholder-[#CBD5E1]/50 transition" />
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section>
+      <div id="servicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <!-- Cards populated dynamically -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-16 glass rounded-3xl">
+        <i class="fa-solid fa-box-open text-4xl text-purple-400/50 mb-3"></i>
+        <p class="text-[#E9D5FF] font-bold">لا توجد خدمات مطابقة للبحث</p>
+        <button onclick="clearFilters()" class="mt-3 px-4 py-2 rounded-xl bg-purple-600/25 border border-purple-400/30 text-[#E9D5FF] text-xs font-bold hover:bg-purple-600/40 transition">
+          عرض جميع الخدمات
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-purple-500/20 bg-[#08050F]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <p id="footerCopyright" class="text-sm font-bold text-white">
+          حقوق النشر محفوظة لدى مشهور © 2026
+        </p>
+        <p id="footerSubText" class="text-xs text-[#A855F7] mt-0.5">MASHOR STORE • @hasxnelali1</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openDirectWhatsApp()" title="واتساب" class="w-10 h-10 rounded-xl bg-[#1E1533] hover:bg-emerald-500/20 border border-purple-500/30 hover:border-emerald-500/50 text-emerald-400 flex items-center justify-center transition">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+        </button>
+        <a id="footerInstaLink" href="https://instagram.com/hasxnelali1" target="_blank" rel="noopener" title="انستغرام" class="w-10 h-10 rounded-xl bg-[#1E1533] hover:bg-pink-500/20 border border-purple-500/30 hover:border-pink-500/50 text-pink-400 flex items-center justify-center transition">
+          <i class="fa-brands fa-instagram text-lg"></i>
+        </a>
+        <a id="footerTiktokLink" href="https://tiktok.com/@hasxnelali1" target="_blank" rel="noopener" title="تيك توك" class="w-10 h-10 rounded-xl bg-[#1E1533] hover:bg-[#D946EF]/20 border border-purple-500/30 hover:border-[#D946EF]/60 text-[#E9D5FF] flex items-center justify-center transition">
+          <i class="fa-brands fa-tiktok text-lg"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Admin Button (Mobile Convenience) -->
+  <button onclick="openAdminPanel()" title="لوحة تحكم مشهور"
+          class="btn-neon fixed bottom-5 left-5 z-30 w-12 h-12 rounded-2xl text-white flex items-center justify-center hover:scale-105 active:scale-95 transition">
+    <i class="fa-solid fa-sliders text-lg"></i>
+  </button>
+
+  <!-- ==================== SERVICE DETAILS MODAL ==================== -->
+  <div id="serviceModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm">
+    <div class="animate-modal w-full sm:max-w-lg max-h-[92vh] bg-[#150E24] border border-purple-500/35 rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl shadow-purple-950/70">
+      <!-- Top Image Header -->
+      <div class="relative h-44 sm:h-52 shrink-0">
+        <img id="modalServiceImg" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#150E24] via-[#150E24]/30 to-transparent"></div>
+        <button onclick="closeServiceModal()" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-black/60 hover:bg-purple-700/70 text-white flex items-center justify-center backdrop-blur-md transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="modalServiceCat" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#7C3AED]/40 border border-[#D946EF]/40 text-[#E9D5FF] text-xs font-bold backdrop-blur-md"></span>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <div>
+          <h3 id="modalServiceTitle" class="text-xl font-black text-white"></h3>
+          <p id="modalServiceDesc" class="text-sm text-[#CBD5E1] mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <!-- Sub-options Selector -->
+        <div>
+          <label class="block text-xs font-bold text-[#E9D5FF] mb-2.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-layer-group text-[#D946EF]"></i>
+            اختر الباقة أو المدة المطلوبة:
+          </label>
+          <div id="modalOptionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Live Order Preview -->
+        <div id="orderPreviewBox" class="p-3.5 rounded-2xl bg-[#1E1533] border border-purple-500/25 space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-[#CBD5E1]">
+            <span>الباقة المختارة:</span>
+            <span id="selectedOptionPrice" class="text-base font-black text-[#F0ABFC]"></span>
+          </div>
+          <p id="selectedOptionLabel" class="text-sm font-bold text-white"></p>
+          <div class="pt-2 mt-2 border-t border-purple-500/20">
+            <p class="text-[11px] text-[#CBD5E1]/80 mb-1">رسالة الطلب التي ستُرسل للواتساب:</p>
+            <p id="selectedWaPreview" class="text-xs text-[#E9D5FF] bg-[#7C3AED]/20 rounded-xl p-2.5 leading-relaxed border border-[#A855F7]/30"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="p-4 border-t border-purple-500/20 bg-[#0B0714]">
+        <button id="modalWaBtn" onclick="sendSelectedOrderToWhatsApp()"
+                class="btn-neon btn-wa-glow w-full py-3.5 rounded-2xl text-white font-black text-base flex items-center justify-center gap-2.5 active:scale-95">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          اطلب الآن عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN CONTROL PANEL MODAL ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md">
+    <div class="animate-modal w-full sm:max-w-3xl h-full sm:h-[88vh] bg-[#150E24] border border-purple-500/35 sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl">
+      <!-- Admin Header -->
+      <div class="p-4 sm:px-6 border-b border-purple-500/20 flex items-center justify-between bg-[#0B0714]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7C3AED]/40 to-[#C026D3]/40 border border-purple-400/30 text-[#F0ABFC] flex items-center justify-center">
+            <i class="fa-solid fa-gear"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-black text-white">لوحة تحكم مشهور</h3>
+            <p class="text-[11px] text-[#CBD5E1]/70">تعديل فوري يُحفظ تلقائياً في جهازك</p>
+          </div>
+        </div>
+        <button onclick="closeAdminPanel()" class="w-9 h-9 rounded-xl bg-[#1E1533] hover:bg-purple-600/30 text-[#E9D5FF] flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex border-b border-purple-500/20 bg-[#0B0714]/70 px-2 sm:px-4 overflow-x-auto no-scrollbar">
+        <button onclick="switchAdminTab('services')" id="tabBtn-services" class="admin-tab px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-[#D946EF] text-[#D946EF] whitespace-nowrap">
+          <i class="fa-solid fa-boxes-stacked ml-1"></i> إدارة الأقسام والخدمات (<span id="adminServiceCount">0</span>)
+        </button>
+        <button onclick="switchAdminTab('settings')" id="tabBtn-settings" class="admin-tab px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#CBD5E1]/70 hover:text-white whitespace-nowrap">
+          <i class="fa-solid fa-sliders ml-1"></i> الإعدادات العامة
+        </button>
+        <button onclick="switchAdminTab('backup')" id="tabBtn-backup" class="admin-tab px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#CBD5E1]/70 hover:text-white whitespace-nowrap">
+          <i class="fa-solid fa-database ml-1"></i> تصدير / استيراد JSON
+        </button>
+      </div>
+
+      <!-- Admin Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+
+        <!-- TAB 1: SERVICES MANAGEMENT -->
+        <div id="adminTab-services" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs text-[#CBD5E1]/80">يمكنك إضافة 50+ خدمة أو أكثر، وتعديل الأزرار والأسعار داخل كل خدمة.</p>
+            <button onclick="openServiceEditor()" class="btn-neon px-4 py-2 rounded-xl text-white font-extrabold text-xs flex items-center gap-1.5 active:scale-95">
+              <i class="fa-solid fa-plus"></i>
+              إضافة خدمة جديدة
+            </button>
+          </div>
+
+          <!-- Service Editor Form (Collapsible) -->
+          <div id="serviceEditorBox" class="hidden p-4 rounded-2xl bg-[#1E1533] border border-[#A855F7]/50 space-y-4">
+            <div class="flex items-center justify-between border-b border-purple-500/20 pb-2.5">
+              <h4 id="editorTitle" class="text-sm font-black text-[#F0ABFC]">إضافة خدمة جديدة</h4>
+              <button onclick="closeServiceEditor()" class="text-xs text-[#CBD5E1] hover:text-white">إلغاء</button>
+            </div>
+            <input type="hidden" id="editServiceId" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#E9D5FF] mb-1">اسم الخدمة *</label>
+                <input id="editServiceName" type="text" placeholder="مثال: اشتراك يوتيوب بريميوم" class="w-full px-3 py-2 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#E9D5FF] mb-1">القسم / التصنيف</label>
+                <input id="editServiceCategory" type="text" placeholder="مثال: اشتراكات رقمية" class="w-full px-3 py-2 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">وصف قصير</label>
+              <textarea id="editServiceDesc" rows="2" placeholder="اكتب تفاصيل الخدمة ومميزاتها..." class="w-full px-3 py-2 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none"></textarea>
+            </div>
+
+            <!-- Image Upload or URL -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-bold text-[#E9D5FF] mb-1">رابط الصورة (أو ارفع من هاتفك)</label>
+                <input id="editServiceImgUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-[#0B0714] border border-purple-500/25 text-xs text-white focus:border-[#D946EF] focus:outline-none" />
+              </div>
+              <div>
+                <label class="flex items-center justify-center gap-2 w-full px-3 py-2 rounded-xl bg-[#7C3AED]/20 hover:bg-[#7C3AED]/30 border border-dashed border-[#D946EF]/60 text-xs font-bold text-[#E9D5FF] cursor-pointer transition">
+                  <i class="fa-solid fa-cloud-arrow-up"></i>
+                  اختر صورة من الهاتف
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, 'editServiceImgUrl')" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Sub-options Editor -->
+            <div class="space-y-2.5 pt-2 border-t border-purple-500/20">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-black text-[#F0ABFC] flex items-center gap-1.5">
+                  <i class="fa-solid fa-tags"></i> الأزرار الفرعية (الباقات والمدد والأسعار)
+                </label>
+                <button type="button" onclick="addSubOptionRow()" class="px-2.5 py-1 rounded-lg bg-[#C026D3]/25 text-[#F0ABFC] border border-[#D946EF]/40 text-xs font-bold hover:bg-[#C026D3]/40 transition">
+                  + إضافة زر / باقة
+                </button>
+              </div>
+              <div id="subOptionsEditorList" class="space-y-2.5">
+                <!-- Dynamic rows -->
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button onclick="closeServiceEditor()" class="px-4 py-2 rounded-xl bg-[#0B0714] text-[#CBD5E1] text-xs font-bold hover:bg-white/10">إلغاء</button>
+              <button onclick="saveServiceFromEditor()" class="btn-neon px-5 py-2 rounded-xl text-white text-xs font-black">حفظ الخدمة</button>
+            </div>
+          </div>
+
+          <!-- Existing Services List -->
+          <div id="adminServicesList" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- TAB 2: GENERAL SETTINGS -->
+        <div id="adminTab-settings" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">اسم المتجر</label>
+              <input id="setStoreName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">المعرّف (اليوزر)</label>
+              <input id="setStoreHandle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">رقم الواتساب (مع رمز الدولة بدون +)</label>
+              <input id="setWaPhone" type="text" placeholder="963xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">العملة الافتراضية</label>
+              <input id="setCurrency" type="text" placeholder="$ أو ل.س" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">رابط إنستغرام</label>
+              <input id="setInstaUrl" type="text" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">رابط تيك توك</label>
+              <input id="setTiktokUrl" type="text" placeholder="https://tiktok.com/@..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#E9D5FF] mb-1">نص حقوق النشر (الفوتر)</label>
+            <input id="setCopyright" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#E9D5FF] mb-1">العنوان الرئيسي في البانر</label>
+            <input id="setHeroTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#E9D5FF] mb-1">الوصف أسفل العنوان</label>
+            <textarea id="setHeroSubtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-sm text-white focus:border-[#D946EF] focus:outline-none"></textarea>
+          </div>
+
+          <!-- Logo Upload / URL -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">صورة اللوجو (رابط أو رفع من الهاتف)</label>
+              <input id="setLogoImg" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-xs text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+            <div>
+              <label class="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl bg-[#7C3AED]/20 hover:bg-[#7C3AED]/30 border border-dashed border-[#D946EF]/60 text-xs font-bold text-[#E9D5FF] cursor-pointer transition">
+                <i class="fa-solid fa-icons"></i>
+                رفع صورة اللوجو من الهاتف
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'setLogoImg')" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Hero Banner Upload / URL -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-[#E9D5FF] mb-1">صورة البانر الرئيسي (رابط أو رفع من الهاتف)</label>
+              <input id="setHeroImg" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0714] border border-purple-500/25 text-xs text-white focus:border-[#D946EF] focus:outline-none" />
+            </div>
+            <div>
+              <label class="flex items-center justify-center gap-2 w-full px-3.5 py-2.5 rounded-xl bg-[#7C3AED]/20 hover:bg-[#7C3AED]/30 border border-dashed border-[#D946EF]/60 text-xs font-bold text-[#E9D5FF] cursor-pointer transition">
+                <i class="fa-solid fa-image"></i>
+                رفع صورة بانر من الهاتف
+                <input type="file" accept="image/*" onchange="handleImageUpload(event, 'setHeroImg')" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button onclick="saveGeneralSettings()" class="btn-neon w-full sm:w-auto px-6 py-3 rounded-xl text-white font-black text-sm">
+              حفظ الإعدادات العامة
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: BACKUP & RESTORE -->
+        <div id="adminTab-backup" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-[#1E1533] border border-purple-500/25 space-y-3">
+            <h4 class="text-sm font-black text-white">تصدير نسخة احتياطية (JSON)</h4>
+            <p class="text-xs text-[#CBD5E1]/80 leading-relaxed">احفظ ملف النسخة الاحتياطية على هاتفك لضمان عدم ضياع خدماتك وأسعارك أبداً، ويمكنك نقله أو رفعه على GitHub.</p>
+            <button onclick="exportBackup()" class="px-4 py-2.5 rounded-xl bg-[#7C3AED]/30 border border-[#A855F7]/50 text-[#E9D5FF] text-xs font-bold hover:bg-[#7C3AED]/50 transition flex items-center gap-2">
+              <i class="fa-solid fa-download"></i> تحميل النسخة الاحتياطية
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#1E1533] border border-purple-500/25 space-y-3">
+            <h4 class="text-sm font-black text-white">استعادة نسخة احتياطية</h4>
+            <p class="text-xs text-[#CBD5E1]/80">اختر ملف JSON قمت بتصديره سابقاً لاستعادة جميع الخدمات والإعدادات.</p>
+            <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C026D3]/25 border border-[#D946EF]/50 text-[#F0ABFC] text-xs font-bold hover:bg-[#C026D3]/40 cursor-pointer transition">
+              <i class="fa-solid fa-upload"></i> رفع ملف النسخة الاحتياطية
+              <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 space-y-3">
+            <h4 class="text-sm font-black text-red-400">إعادة ضبط المصنع</h4>
+            <p class="text-xs text-[#CBD5E1]/80">سيؤدي هذا إلى إعادة المتجر إلى البيانات الافتراضية الأساسية.</p>
+            <button onclick="resetToDefaults()" class="px-4 py-2 rounded-xl bg-red-500/20 text-red-300 text-xs font-bold hover:bg-red-500/30 transition">
+              استعادة البيانات الافتراضية
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#1E1533] border border-[#D946EF]/50 shadow-2xl text-sm font-bold text-white">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-[#D946EF]"></i>
+    <span id="toastMsg">تم الحفظ بنجاح</span>
+  </div>
+
+  <script>
+    // ==================== DEFAULT STORE DATA ====================
+    const STORAGE_KEY = 'mashor_store_purple_v1';
+
+    const DEFAULT_DATA = {
+      settings: {
+        storeName: 'متجر مشهور | MASHOR STORE',
+        storeHandle: '@hasxnelali1',
+        waPhone: '963900000000',
+        currency: '$',
+        instaUrl: 'https://instagram.com/hasxnelali1',
+        tiktokUrl: 'https://tiktok.com/@hasxnelali1',
+        copyright: 'حقوق النشر محفوظة لدى مشهور © 2026',
+        heroTitle: 'مرحباً بك في متجر مشهور',
+        heroSubtitle: 'وجهتك الأولى للاشتراكات الرقمية، شحن الألعاب، خدمات السوشيال ميديا، والبطاقات بأسرع تنفيذ وأفضل الأسعار.',
+        logoImg: '',
+        heroImg: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1400&auto=format&fit=crop'
+      },
+      services: [
+        {
+          id: 'srv-subs',
+          name: 'اشتراكات تطبيقات وبريميوم',
+          category: 'اشتراكات رقمية',
+          description: 'اشتراكات رسمية ومضمونة (شاهد، نتفليكس، يوتيوب بريميوم، كانفا برو) بمدد متنوعة.',
+          image: 'https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?q=80&w=800&auto=format&fit=crop',
+          options: [
+            { label: 'اشتراك 5 أشهر', price: '15$', message: 'مرحباً متجر مشهور، أريد تفعيل اشتراك 5 أشهر بسعر 15$.' },
+            { label: 'اشتراك 6 أشهر', price: '18$', message: 'مرحباً متجر مشهور، أريد تفعيل اشتراك 6 أشهر بسعر 18$.' },
+            { label: 'اشتراك 7 أشهر', price: '20$', message: 'مرحباً متجر مشهور، أريد تفعيل اشتراك 7 أشهر بسعر 20$.' },
+            { label: 'اشتراك سنة كاملة', price: '32$', message: 'مرحباً متجر مشهور، أريد تفعيل اشتراك سنة كاملة بسعر 32$.' }
+          ]
+        },
+        {
+          id: 'srv-pubg',
+          name: 'شحن شدات ببجي موبايل',
+          category: 'شحن ألعاب',
+          description: 'شحن فوري وآمن عن طريق الـ ID لجميع السيرفرات العالمية خلال دقائق.',
+          image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop',
+          options: [
+            { label: '60 شدة UC', price: '1$', message: 'مرحباً متجر مشهور، أريد شحن 60 شدة ببجي موبايل بسعر 1$.' },
+            { label: '325 شدة UC', price: '5$', message: 'مرحباً متجر مشهور، أريد شحن 325 شدة ببجي موبايل بسعر 5$.' },
+            { label: '660 شدة UC', price: '10$', message: 'مرحباً متجر مشهور، أريد شحن 660 شدة ببجي موبايل بسعر 10$.' },
+            { label: '1800 شدة UC', price: '24$', message: 'مرحباً متجر مشهور، أريد شحن 1800 شدة ببجي موبايل بسعر 24$.' }
+          ]
+        },
+        {
+          id: 'srv-ff',
+          name: 'شحن جواهر فري فاير',
+          category: 'شحن ألعاب',
+          description: 'شحن جواهر Free Fire عبر المعرف ID بأرخص الأسعار وتسليم سريع.',
+          image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop',
+          options: [
+            { label: '110 جوهرة', price: '1.2$', message: 'مرحباً متجر مشهور، أريد شحن 110 جوهرة فري فاير بسعر 1.2$.' },
+            { label: '530 جوهرة', price: '5.5$', message: 'مرحباً متجر مشهور، أريد شحن 530 جوهرة فري فاير بسعر 5.5$.' },
+            { label: '1080 جوهرة', price: '10.5$', message: 'مرحباً متجر مشهور، أريد شحن 1080 جوهرة فري فاير بسعر 10.5$.' }
+          ]
+        },
+        {
+          id: 'srv-followers',
+          name: 'باقات تزويد المتابعين',
+          category: 'خدمات سوشيال ميديا',
+          description: 'تزويد متابعين ولايكات ومشاهدات لجميع المنصات (انستغرام، تيك توك، فيسبوك) بثبات عالي.',
+          image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop',
+          options: [
+            { label: '1000 متابع انستغرام', price: '3$', message: 'مرحباً متجر مشهور، أريد باقة 1000 متابع انستغرام بسعر 3$.' },
+            { label: '1000 متابع تيك توك', price: '4$', message: 'مرحباً متجر مشهور، أريد باقة 1000 متابع تيك توك بسعر 4$.' },
+            { label: '10,000 مشاهدة ريلز', price: '1.5$', message: 'مرحباً متجر مشهور، أريد 10,000 مشاهدة ريلز بسعر 1.5$.' }
+          ]
+        },
+        {
+          id: 'srv-tiktok',
+          name: 'بيع وشراء حسابات تيك توك',
+          category: 'خدمات سوشيال ميديا',
+          description: 'حسابات تيك توك موثوقة، متفاعلة، جاهزة للبث المباشر والربح مع ضمان كامل.',
+          image: 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?q=80&w=800&auto=format&fit=crop',
+          options: [
+            { label: 'حساب 1K متابع (لايف)', price: '12$', message: 'مرحباً متجر مشهور، أريد حساب تيك توك 1K متابع مفعل لايف بسعر 12$.' },
+            { label: 'حساب 5K متابع متفاعل', price: '30$', message: 'مرحباً متجر مشهور، أريد حساب تيك توك 5K متابع بسعر 30$.' },
+            { label: 'حساب 10K متابع (ربح)', price: '55$', message: 'مرحباً متجر مشهور، أريد حساب تيك توك 10K متابع بسعر 55$.' }
+          ]
+        },
+        {
+          id: 'srv-gifts',
+          name: 'بطاقات وهدايا رقمية',
+          category: 'بطاقات وهدايا',
+          description: 'بطاقات جوجل بلاي، آيتونز، بلايستيشن، وستيم تسليم فوري مضمون.',
+          image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop',
+          options: [
+            { label: 'بطاقة 5$', price: '5.5$', message: 'مرحباً متجر مشهور، أريد شراء بطاقة رقمية فئة 5$ بسعر 5.5$.' },
+            { label: 'بطاقة 10$', price: '10.8$', message: 'مرحباً متجر مشهور، أريد شراء بطاقة رقمية فئة 10$ بسعر 10.8$.' },
+            { label: 'بطاقة 25$', price: '26$', message: 'مرحباً متجر مشهور، أريد شراء بطاقة رقمية فئة 25$ بسعر 26$.' }
+          ]
+        }
+      ]
+    };
+
+    // ==================== STATE ====================
+    let storeData = loadStoreData();
+    let activeCategory = 'الكل';
+    let currentModalService = null;
+    let selectedOptionIndex = 0;
+
+    function loadStoreData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.error('Error loading localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveStoreData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+      } catch (e) {
+        showToast('تنبيه: المساحة ممتلئة، استخدم روابط الصور بدلاً من رفع صور كبيرة.', 'error');
+      }
+    }
+
+    // ==================== RENDER STOREFRONT ====================
+    function renderAll() {
+      const s = storeData.settings;
+      document.getElementById('headerStoreName').textContent = s.storeName;
+      document.getElementById('headerStoreHandle').textContent = s.storeHandle;
+
+      // Logo image handling
+      const logoImg = document.getElementById('headerLogoImg');
+      const logoIcon = document.getElementById('headerLogoIcon');
+      if (s.logoImg && s.logoImg.trim()) {
+        logoImg.src = s.logoImg;
+        logoImg.classList.remove('hidden');
+        logoIcon.classList.add('hidden');
+      } else {
+        logoImg.classList.add('hidden');
+        logoIcon.classList.remove('hidden');
+      }
+
+      document.getElementById('heroTitle').innerHTML = s.heroTitle.replace('متجر مشهور', `<span class="text-gradient">متجر مشهور</span>`);
+      document.getElementById('heroSubtitle').textContent = s.heroSubtitle;
+      document.getElementById('heroBannerImg').src = s.heroImg || DEFAULT_DATA.settings.heroImg;
+
+      // Footer
+      document.getElementById('footerCopyright').textContent = s.copyright || 'حقوق النشر محفوظة لدى مشهور © 2026';
+      document.getElementById('footerSubText').textContent = `MASHOR STORE • ${s.storeHandle || '@hasxnelali1'}`;
+      document.getElementById('footerInstaLink').href = s.instaUrl || 'https://instagram.com/hasxnelali1';
+      document.getElementById('footerTiktokLink').href = s.tiktokUrl || 'https://tiktok.com/@hasxnelali1';
+
+      renderCategories();
+      renderServices();
+    }
+
+    function renderCategories() {
+      const cats = ['الكل', ...new Set(storeData.services.map(s => s.category || 'عام'))];
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = cats.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button onclick="setCategory('${escapeAttr(cat)}')"
+                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 border
+                  ${active
+                    ? 'btn-neon text-white border-transparent'
+                    : 'bg-[#150E24] text-[#E9D5FF] border-purple-500/25 hover:border-[#D946EF]/60'}">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderServices();
+    }
+
+    function clearFilters() {
+      activeCategory = 'الكل';
+      document.getElementById('searchInput').value = '';
+      renderCategories();
+      renderServices();
+    }
+
+    function resetView(e) {
+      if (e) e.preventDefault();
+      clearFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderServices() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = storeData.services.filter(srv => {
+        const matchCat = activeCategory === 'الكل' || (srv.category || 'عام') === activeCategory;
+        const matchQuery = !query ||
+          srv.name.toLowerCase().includes(query) ||
+          (srv.description || '').toLowerCase().includes(query) ||
+          (srv.category || '').toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('servicesCountBadge').textContent = filtered.length;
+      const grid = document.getElementById('servicesGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(srv => {
+        const optsCount = (srv.options || []).length;
+        const minPrice = optsCount > 0 ? srv.options[0].price : '';
+        return `
+          <div onclick="openServiceModal('${srv.id}')" class="glass-card rounded-2xl overflow-hidden cursor-pointer flex flex-col group">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#0B0714]">
+              <img src="${escapeAttr(srv.image || 'https://placehold.co/600x450/150e24/d946ef?text=MASHOR')}"
+                   alt="${escapeAttr(srv.name)}"
+                   onerror="this.src='https://placehold.co/600x450/150e24/d946ef?text=MASHOR'"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#150E24] via-transparent to-transparent"></div>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-[#0B0714]/75 border border-purple-400/30 text-[10px] font-bold text-[#E9D5FF] backdrop-blur-md">
+                ${escapeHtml(srv.category || 'عام')}
+              </span>
+              ${optsCount > 0 ? `
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-lg bg-[#7C3AED]/40 border border-[#D946EF]/40 text-[10px] font-bold text-white backdrop-blur-md">
+                  ${optsCount} باقات
+                </span>
+              ` : ''}
+            </div>
+            <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2">
+              <div>
+                <h4 class="text-sm sm:text-base font-extrabold text-white line-clamp-1 group-hover:text-[#F0ABFC] transition">
+                  ${escapeHtml(srv.name)}
+                </h4>
+                <p class="text-[11px] sm:text-xs text-[#CBD5E1]/80 mt-1 line-clamp-2 leading-relaxed">
+                  ${escapeHtml(srv.description || 'اضغط لعرض الباقات والأسعار والطلب عبر واتساب.')}
+                </p>
+              </div>
+              <div class="pt-2 border-t border-purple-500/15 flex items-center justify-between">
+                <span class="text-xs font-black text-[#F0ABFC]">${minPrice ? 'تبدأ من ' + escapeHtml(minPrice) : 'عرض التفاصيل'}</span>
+                <span class="w-7 h-7 rounded-lg bg-[#1E1533] group-hover:bg-gradient-to-r group-hover:from-[#7C3AED] group-hover:to-[#C026D3] text-[#E9D5FF] group-hover:text-white flex items-center justify-center transition text-xs">
+                  <i class="fa-solid fa-arrow-left"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== SERVICE DETAILS MODAL ====================
+    function openServiceModal(id) {
+      const srv = storeData.services.find(s => s.id === id);
+      if (!srv) return;
+      currentModalService = srv;
+      selectedOptionIndex = 0;
+
+      document.getElementById('modalServiceImg').src = srv.image || 'https://placehold.co/800x500/150e24/d946ef?text=MASHOR';
+      document.getElementById('modalServiceCat').textContent = srv.category || 'عام';
+      document.getElementById('modalServiceTitle').textContent = srv.name;
+      document.getElementById('modalServiceDesc').textContent = srv.description || '';
+
+      renderModalOptions();
+
+      const modal = document.getElementById('serviceModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('serviceModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderModalOptions() {
+      const opts = currentModalService.options || [];
+      const list = document.getElementById('modalOptionsList');
+
+      if (opts.length === 0) {
+        list.innerHTML = `<p class="text-xs text-[#CBD5E1] col-span-2">لا توجد باقات مضافة حالياً لهذه الخدمة.</p>`;
+        document.getElementById('orderPreviewBox').classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('orderPreviewBox').classList.remove('hidden');
+      list.innerHTML = opts.map((opt, idx) => {
+        const selected = idx === selectedOptionIndex;
+        return `
+          <button onclick="selectOption(${idx})"
+                  class="p-3 rounded-2xl text-right border transition active:scale-95 flex flex-col justify-between gap-1
+                  ${selected
+                    ? 'bg-gradient-to-br from-[#7C3AED]/30 to-[#C026D3]/25 border-[#D946EF] shadow-lg shadow-purple-700/25'
+                    : 'bg-[#1E1533] border-purple-500/20 hover:border-purple-400/50'}">
+            <span class="text-sm font-bold text-white">${escapeHtml(opt.label)}</span>
+            <span class="text-xs font-black ${selected ? 'text-[#F0ABFC]' : 'text-[#D946EF]'}">${escapeHtml(opt.price)}</span>
+          </button>
+        `;
+      }).join('');
+
+      updateSelectedOrderPreview();
+    }
+
+    function selectOption(idx) {
+      selectedOptionIndex = idx;
+      renderModalOptions();
+    }
+
+    function getOrderMessage(srv, opt) {
+      if (opt && opt.message && opt.message.trim()) return opt.message.trim();
+      return `مرحباً ${storeData.settings.storeName}، أريد طلب خدمة: ${srv.name}` + (opt ? ` - ${opt.label} بسعر ${opt.price}` : '');
+    }
+
+    function updateSelectedOrderPreview() {
+      const opts = currentModalService.options || [];
+      const opt = opts[selectedOptionIndex];
+      if (!opt) return;
+      document.getElementById('selectedOptionLabel').textContent = opt.label;
+      document.getElementById('selectedOptionPrice').textContent = opt.price;
+      document.getElementById('selectedWaPreview').textContent = getOrderMessage(currentModalService, opt);
+    }
+
+    function sendSelectedOrderToWhatsApp() {
+      if (!currentModalService) return;
+      const opt = (currentModalService.options || [])[selectedOptionIndex];
+      const msg = getOrderMessage(currentModalService, opt);
+      const phone = (storeData.settings.waPhone || '').replace(/[^\d]/g, '');
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openDirectWhatsApp() {
+      const phone = (storeData.settings.waPhone || '').replace(/[^\d]/g, '');
+      const msg = `مرحباً ${storeData.settings.storeName}، أرغب بالاستفسار عن خدماتكم.`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ==================== ADMIN PANEL LOGIC ====================
+    function openAdminPanel() {
+      loadSettingsIntoForm();
+      renderAdminServicesList();
+      const modal = document.getElementById('adminModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAdminPanel() {
+      const modal = document.getElementById('adminModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function switchAdminTab(tab) {
+      ['services', 'settings', 'backup'].forEach(t => {
+        document.getElementById(`adminTab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tab) {
+          btn.classList.add('border-[#D946EF]', 'text-[#D946EF]');
+          btn.classList.remove('border-transparent', 'text-[#CBD5E1]/70');
+        } else {
+          btn.classList.remove('border-[#D946EF]', 'text-[#D946EF]');
+          btn.classList.add('border-transparent', 'text-[#CBD5E1]/70');
+        }
+      });
+    }
+
+    function loadSettingsIntoForm() {
+      const s = storeData.settings;
+      document.getElementById('setStoreName').value = s.storeName || '';
+      document.getElementById('setStoreHandle').value = s.storeHandle || '';
+      document.getElementById('setWaPhone').value = s.waPhone || '';
+      document.getElementById('setCurrency').value = s.currency || '$';
+      document.getElementById('setInstaUrl').value = s.instaUrl || '';
+      document.getElementById('setTiktokUrl').value = s.tiktokUrl || '';
+      document.getElementById('setCopyright').value = s.copyright || 'حقوق النشر محفوظة لدى مشهور © 2026';
+      document.getElementById('setHeroTitle').value = s.heroTitle || '';
+      document.getElementById('setHeroSubtitle').value = s.heroSubtitle || '';
+      document.getElementById('setLogoImg').value = s.logoImg || '';
+      document.getElementById('setHeroImg').value = s.heroImg || '';
+    }
+
+    function saveGeneralSettings() {
+      storeData.settings = {
+        storeName: document.getElementById('setStoreName').value.trim() || 'متجر مشهور | MASHOR STORE',
+        storeHandle: document.getElementById('setStoreHandle').value.trim() || '@hasxnelali1',
+        waPhone: document.getElementById('setWaPhone').value.trim(),
+        currency: document.getElementById('setCurrency').value.trim() || '$',
+        instaUrl: document.getElementById('setInstaUrl').value.trim(),
+        tiktokUrl: document.getElementById('setTiktokUrl').value.trim(),
+        copyright: document.getElementById('setCopyright').value.trim() || 'حقوق النشر محفوظة لدى مشهور © 2026',
+        heroTitle: document.getElementById('setHeroTitle').value.trim(),
+        heroSubtitle: document.getElementById('setHeroSubtitle').value.trim(),
+        logoImg: document.getElementById('setLogoImg').value.trim(),
+        heroImg: document.getElementById('setHeroImg').value.trim()
+      };
+      saveStoreData();
+      renderAll();
+      showToast('تم حفظ الإعدادات العامة بنجاح');
+    }
+
+    function renderAdminServicesList() {
+      document.getElementById('adminServiceCount').textContent = storeData.services.length;
+      const list = document.getElementById('adminServicesList');
+      list.innerHTML = storeData.services.map(srv => `
+        <div class="p-3 rounded-2xl bg-[#1E1533] border border-purple-500/20 flex items-center gap-3">
+          <img src="${escapeAttr(srv.image || 'https://placehold.co/120x120/150e24/d946ef?text=M')}"
+               class="w-12 h-12 rounded-xl object-cover shrink-0 bg-black/40" />
+          <div class="flex-1 min-w-0">
+            <h5 class="text-sm font-bold text-white truncate">${escapeHtml(srv.name)}</h5>
+            <p class="text-[11px] text-[#CBD5E1]/70 truncate">${escapeHtml(srv.category || 'عام')} • ${(srv.options || []).length} باقات</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openServiceEditor('${srv.id}')" class="w-8 h-8 rounded-lg bg-[#7C3AED]/30 text-[#E9D5FF] hover:bg-[#7C3AED]/50 flex items-center justify-center transition">
+              <i class="fa-solid fa-pen text-xs"></i>
+            </button>
+            <button onclick="deleteService('${srv.id}')" class="w-8 h-8 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 flex items-center justify-center transition">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openServiceEditor(id = null) {
+      const box = document.getElementById('serviceEditorBox');
+      box.classList.remove('hidden');
+      document.getElementById('subOptionsEditorList').innerHTML = '';
+
+      if (id) {
+        const srv = storeData.services.find(s => s.id === id);
+        if (!srv) return;
+        document.getElementById('editorTitle').textContent = 'تعديل الخدمة';
+        document.getElementById('editServiceId').value = srv.id;
+        document.getElementById('editServiceName').value = srv.name;
+        document.getElementById('editServiceCategory').value = srv.category || '';
+        document.getElementById('editServiceDesc').value = srv.description || '';
+        document.getElementById('editServiceImgUrl').value = srv.image || '';
+        (srv.options || []).forEach(opt => addSubOptionRow(opt));
+      } else {
+        document.getElementById('editorTitle').textContent = 'إضافة خدمة جديدة';
+        document.getElementById('editServiceId').value = '';
+        document.getElementById('editServiceName').value = '';
+        document.getElementById('editServiceCategory').value = '';
+        document.getElementById('editServiceDesc').value = '';
+        document.getElementById('editServiceImgUrl').value = '';
+        addSubOptionRow({ label: 'اشتراك 5 أشهر', price: '15$', message: '' });
+      }
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeServiceEditor() {
+      document.getElementById('serviceEditorBox').classList.add('hidden');
+    }
+
+    function addSubOptionRow(opt = { label: '', price: '', message: '' }) {
+      const list = document.getElementById('subOptionsEditorList');
+      const div = document.createElement('div');
+      div.className = 'sub-opt-row p-3 rounded-xl bg-[#0B0714] border border-purple-500/20 space-y-2';
+      div.innerHTML = `
+        <div class="flex items-center gap-2">
+          <input type="text" value="${escapeAttr(opt.label)}" placeholder="اسم الزر (مثال: اشتراك 6 أشهر)" class="opt-label flex-1 px-2.5 py-1.5 rounded-lg bg-[#1E1533] border border-purple-500/25 text-xs text-white focus:border-[#D946EF] focus:outline-none" />
+          <input type="text" value="${escapeAttr(opt.price)}" placeholder="السعر (10$)" class="opt-price w-24 px-2.5 py-1.5 rounded-lg bg-[#1E1533] border border-purple-500/25 text-xs text-[#F0ABFC] font-bold focus:border-[#D946EF] focus:outline-none" />
+          <button type="button" onclick="this.closest('.sub-opt-row').remove()" class="w-8 h-8 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/25 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+        <input type="text" value="${escapeAttr(opt.message)}" placeholder="رسالة واتساب مخصصة (اختياري)..." class="opt-msg w-full px-2.5 py-1.5 rounded-lg bg-[#1E1533] border border-purple-500/25 text-[11px] text-[#E9D5FF] focus:border-[#D946EF] focus:outline-none" />
+      `;
+      list.appendChild(div);
+    }
+
+    function saveServiceFromEditor() {
+      const id = document.getElementById('editServiceId').value;
+      const name = document.getElementById('editServiceName').value.trim();
+      if (!name) {
+        showToast('الرجاء كتابة اسم الخدمة أولاً', 'error');
+        return;
+      }
+
+      const options = [];
+      document.querySelectorAll('.sub-opt-row').forEach(row => {
+        const label = row.querySelector('.opt-label').value.trim();
+        const price = row.querySelector('.opt-price').value.trim();
+        const message = row.querySelector('.opt-msg').value.trim();
+        if (label) options.push({ label, price, message });
+      });
+
+      const serviceObj = {
+        id: id || 'srv-' + Date.now(),
+        name,
+        category: document.getElementById('editServiceCategory').value.trim() || 'عام',
+        description: document.getElementById('editServiceDesc').value.trim(),
+        image: document.getElementById('editServiceImgUrl').value.trim(),
+        options
+      };
+
+      if (id) {
+        const idx = storeData.services.findIndex(s => s.id === id);
+        if (idx !== -1) storeData.services[idx] = serviceObj;
+      } else {
+        storeData.services.unshift(serviceObj);
+      }
+
+      saveStoreData();
+      closeServiceEditor();
+      renderAdminServicesList();
+      renderAll();
+      showToast(id ? 'تم تحديث الخدمة بنجاح' : 'تمت إضافة الخدمة الجديدة بنجاح');
+    }
+
+    function deleteService(id) {
+      storeData.services = storeData.services.filter(s => s.id !== id);
+      saveStoreData();
+      renderAdminServicesList();
+      renderAll();
+      showToast('تم حذف الخدمة');
+    }
+
+    function handleImageUpload(event, targetInputId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(targetInputId).value = e.target.result;
+        showToast('تم تحميل الصورة، اضغط حفظ لتثبيتها');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mashor-store-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف النسخة الاحتياطية');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.settings && Array.isArray(parsed.services)) {
+            storeData = parsed;
+            saveStoreData();
+            loadSettingsIntoForm();
+            renderAdminServicesList();
+            renderAll();
+            showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+          } else {
+            showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+          }
+        } catch (err) {
+          showToast('حدث خطأ أثناء قراءة الملف', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaults() {
+      storeData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveStoreData();
+      loadSettingsIntoForm();
+      renderAdminServicesList();
+      renderAll();
+      showToast('تمت استعادة البيانات الافتراضية');
+    }
+
+    // ==================== HELPERS ====================
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastMsg').textContent = msg;
+      icon.className = type === 'error'
+        ? 'fa-solid fa-circle-exclamation text-red-400'
+        : 'fa-solid fa-circle-check text-[#D946EF]';
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    document.getElementById('serviceModal').addEventListener('click', (e) => {
+      if (e.target.id === 'serviceModal') closeServiceModal();
+    });
+    document.getElementById('adminModal').addEventListener('click', (e) => {
+      if (e.target.id === 'adminModal') closeAdminPanel();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
